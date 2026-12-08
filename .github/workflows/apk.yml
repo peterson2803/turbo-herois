@@ -11,10 +11,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
       - name: Compilar
         run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
           unzip -o "$(ls *.zip | head -1)"
+          cp local.properties TurboHerois/
           cd TurboHerois
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
